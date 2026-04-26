@@ -8,6 +8,7 @@ namespace PopupSystem
         Opening,
         Active,
         Closing,
+        Suspended,
         Closed,
         Failed,
         Cancelled

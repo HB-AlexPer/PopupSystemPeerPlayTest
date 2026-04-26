@@ -3,11 +3,12 @@ namespace PopupSystem
     public interface IPopupRequest
     {
         PopupConfig Config { get; }
+        IPopupPayload Payload { get; }
         ShowOptions Options { get; }
     }
 
     public interface IPopupRequest<TPayload> : IPopupRequest where TPayload : IPopupPayload
     {
-        TPayload Payload { get; }
+        new TPayload Payload { get; }
     }
 }
