@@ -25,6 +25,7 @@ namespace PopupSystem
         {
             Config = null;
             Payload = default;
+            Handle = null;
         }
     }
 }

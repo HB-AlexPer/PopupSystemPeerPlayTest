@@ -30,6 +30,7 @@ namespace PopupSystem
         }
 
         public PopupConfig BoundConfig { get; private set; }
+        public IPopupHandle Handle { get; internal set; }
 
         internal abstract UniTask BindAsync(PopupConfig config, IPopupPayload payload, CancellationToken ct);
         internal abstract void ClearForReuse();

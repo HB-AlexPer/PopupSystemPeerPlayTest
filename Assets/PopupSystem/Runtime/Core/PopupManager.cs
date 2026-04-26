@@ -221,6 +221,7 @@ namespace PopupSystem
 
                 view.gameObject.SetActive(true);
                 view.transform.SetAsLastSibling();
+                view.Handle = new PopupHandle(record);
                 record.ActiveView = view;
 
                 // 3. Bind config + payload (typed view casts internally).
