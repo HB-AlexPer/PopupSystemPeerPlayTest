@@ -168,9 +168,12 @@ namespace PopupSystem.Demo
             _manager.ShowAsync(_systemAlertConfig,
                 new AlertPayload("System Alert", "I just preempted whatever was on screen.", "Got it")).Forget();
 
-        private void OnShowRemoteContentOk() =>
+        private void OnShowRemoteContentOk()
+        {
+            var (titleKey, bodyKey) = _backend.RandomPair();
             _manager.ShowAsync(_remoteContentSuccessConfig,
-                new RemoteContentPayload("title.event", "body.event", latencyMs: 600)).Forget();
+                new RemoteContentPayload(titleKey, bodyKey, latencyMs: 600)).Forget();
+        }
 
         private void OnShowRemoteContentFail() =>
             _manager.ShowAsync(_remoteContentFailureConfig,

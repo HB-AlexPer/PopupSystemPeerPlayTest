@@ -253,7 +253,7 @@ MonoBehaviour:
   _canvasRoot: {fileID: 326348822}
   _localPrefabRegistry: {fileID: 11400000, guid: e6ac5dfebbc4e6f42bcf26cd3aa6c959, type: 2}
   _enableRemoteProvider: 1
-  _remoteAlertPrefab: {fileID: 0}
+  _remoteAlertPrefab: {fileID: 7329203563974793091, guid: 8465aa743822c844bb4c9bbcf700fdbe, type: 3}
   _remoteAlertKey: remote://alert
   _remoteMinLatencyMs: 350
   _remoteMaxLatencyMs: 750
