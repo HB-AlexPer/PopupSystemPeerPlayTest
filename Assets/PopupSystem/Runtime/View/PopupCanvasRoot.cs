@@ -1,17 +1,28 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 
 namespace PopupSystem
 {
     public sealed class PopupCanvasRoot : MonoBehaviour
     {
-        [SerializeField] private int _baseSortingOrder = 1000;
-        [SerializeField] private int _sortingOrderStride = 100;
-        [SerializeField] private string _sortingLayerName = "Default";
-        [SerializeField] private Vector2 _referenceResolution = new Vector2(1080, 1920);
-        [SerializeField] private CanvasScaler.ScreenMatchMode _matchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        [SerializeField, Range(0f, 1f)] private float _matchWidthOrHeight = 0.5f;
+        [SerializeField] private PopupCanvasConfig _config;
+
+        [Header("Existing layers (optional - leave null to auto-build)")]
+        
+        [Header("Non modal layer")]
+        [SerializeField] private Canvas _nonModalCanvas;
+        [SerializeField] private RectTransform _nonModalContent;
+        
+        [Header("Modal layer")]
+        [SerializeField] private Canvas _modalCanvas;
+        [SerializeField] private RectTransform _modalContent;
+        [SerializeField] private BackdropView _modalBackdropRef;
+        
+        [Header("System layer")]
+        [SerializeField] private Canvas _systemCanvas;
+        [SerializeField] private RectTransform _systemContent;
 
         private RectTransform _nonModalParent;
         private RectTransform _modalParent;
@@ -36,7 +47,7 @@ namespace PopupSystem
         public void EnsureEventSystem()
         {
             if (EventSystem.current != null) return;
-            var go = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            var go = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             go.transform.SetParent(transform, false);
         }
 
@@ -47,11 +58,30 @@ namespace PopupSystem
             if (_built) return this;
             _built = true;
 
-            _nonModalParent = BuildLayer("NonModalCanvas", PopupLayer.NonModal, addBackdrop: false, out _);
-            _modalParent = BuildLayer("ModalCanvas", PopupLayer.Modal, addBackdrop: true, out _modalBackdrop);
-            _systemParent = BuildLayer("SystemCanvas", PopupLayer.System, addBackdrop: false, out _);
+            if (_config == null) _config = ScriptableObject.CreateInstance<PopupCanvasConfig>();
+
+            _nonModalParent = ResolveLayer("NonModalCanvas", PopupLayer.NonModal,
+                _nonModalCanvas, _nonModalContent, addBackdrop: false, null, out _);
+            _modalParent = ResolveLayer("ModalCanvas", PopupLayer.Modal,
+                _modalCanvas, _modalContent, addBackdrop: true, _modalBackdropRef, out _modalBackdrop);
+            _systemParent = ResolveLayer("SystemCanvas", PopupLayer.System,
+                _systemCanvas, _systemContent, addBackdrop: false, null, out _);
+
             EnsureEventSystem();
             return this;
+        }
+
+        private RectTransform ResolveLayer(string layerName, PopupLayer layer,
+            Canvas existing, RectTransform existingContent,
+            bool addBackdrop, BackdropView existingBackdrop, out BackdropView backdrop)
+        {
+            if (existing != null)
+            {
+                ApplyConfig(existing, layer);
+                backdrop = addBackdrop ? (existingBackdrop != null ? existingBackdrop : FindOrCreateBackdrop(existing.gameObject)) : null;
+                return existingContent != null ? existingContent : FindOrCreateSafeArea(existing.gameObject);
+            }
+            return BuildLayer(layerName, layer, addBackdrop, out backdrop);
         }
 
         private RectTransform BuildLayer(string layerName, PopupLayer layer, bool addBackdrop, out BackdropView backdrop)
@@ -63,28 +93,39 @@ namespace PopupSystem
 
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingLayerName = _sortingLayerName;
-            canvas.sortingOrder = _baseSortingOrder + (int)layer * _sortingOrderStride;
+            ApplyConfig(canvas, layer);
 
-            ConfigureCanvasScaler(canvasGo);
+            if (addBackdrop) CreateBackdrop(canvasGo, out backdrop);
 
-            if (addBackdrop)
-            {
-                CreateBackdrop(canvasGo, out backdrop);
-            }
-
-            var sa = CreateSafeArea(canvasGo);
-
-            return sa;
+            return CreateSafeArea(canvasGo);
         }
 
-        private void ConfigureCanvasScaler(GameObject canvasGo)
+        private void ApplyConfig(Canvas canvas, PopupLayer layer)
         {
-            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            canvas.sortingLayerName = _config.SortingLayerName;
+            canvas.sortingOrder = _config.BaseSortingOrder + (int)layer * _config.SortingOrderStride;
+
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            if (scaler == null) return;
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = _referenceResolution;
-            scaler.screenMatchMode = _matchMode;
-            scaler.matchWidthOrHeight = _matchWidthOrHeight;
+            scaler.referenceResolution = _config.ReferenceResolution;
+            scaler.screenMatchMode = _config.MatchMode;
+            scaler.matchWidthOrHeight = _config.MatchWidthOrHeight;
+        }
+
+        private static BackdropView FindOrCreateBackdrop(GameObject canvasGo)
+        {
+            var existing = canvasGo.GetComponentInChildren<BackdropView>(includeInactive: true);
+            if (existing != null) return existing;
+            CreateBackdrop(canvasGo, out var bd);
+            return bd;
+        }
+
+        private static RectTransform FindOrCreateSafeArea(GameObject canvasGo)
+        {
+            var existing = canvasGo.GetComponentInChildren<SafeAreaRoot>(includeInactive: true);
+            if (existing != null) return (RectTransform)existing.transform;
+            return CreateSafeArea(canvasGo);
         }
 
         private static void CreateBackdrop(GameObject canvasGo, out BackdropView backdrop)

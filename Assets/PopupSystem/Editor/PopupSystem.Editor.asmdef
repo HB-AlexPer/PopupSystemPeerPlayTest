@@ -1,0 +1,19 @@
+{
+    "name": "PopupSystem.Editor",
+    "rootNamespace": "PopupSystem.Editor",
+    "references": [
+        "PopupSystem",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

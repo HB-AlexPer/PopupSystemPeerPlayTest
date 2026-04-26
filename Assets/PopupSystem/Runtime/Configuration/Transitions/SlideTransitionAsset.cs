@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PopupSystem
 {
-    [CreateAssetMenu(menuName = "PopupSystem/Transitions/Slide", fileName = "SlideTransition")]
+    [CreateAssetMenu(menuName = "Popup System/Transitions/Slide", fileName = "SlideTransition")]
     public sealed class SlideTransitionAsset : TransitionAsset
     {
         [SerializeField] private SlideEdge _edge = SlideEdge.Bottom;

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PopupSystem
 {
-    [CreateAssetMenu(menuName = "PopupSystem/Popup Prefab Registry", fileName = "PopupPrefabRegistry")]
+    [CreateAssetMenu(menuName = "Popup System/Popup Prefab Registry", fileName = "PopupPrefabRegistry")]
     public sealed class PopupPrefabRegistry : ScriptableObject
     {
         [Serializable]
