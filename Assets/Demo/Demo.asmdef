@@ -1,0 +1,19 @@
+{
+    "name": "PopupSystem.Demo",
+    "rootNamespace": "PopupSystem.Demo",
+    "references": [
+        "PopupSystem",
+        "UniTask",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

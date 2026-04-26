@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b00a0ddc4efb2b4686cf7984298f4c3, type: 3}
+  m_Name: PopupPrefabRegistry
+  m_EditorClassIdentifier: PopupSystem::PopupSystem.PopupPrefabRegistry
+  _entries:
+  - Key: alert
+    Prefab: {fileID: 7329203563974793091, guid: 8465aa743822c844bb4c9bbcf700fdbe, type: 3}
+  - Key: toast
+    Prefab: {fileID: 73476823454820465, guid: c63cd9f2de509c04a919d36752e66aa8, type: 3}
+  - Key: remote-content
+    Prefab: {fileID: 624504169588609318, guid: 0973291cc44a4b846b06df3e5fe70499, type: 3}

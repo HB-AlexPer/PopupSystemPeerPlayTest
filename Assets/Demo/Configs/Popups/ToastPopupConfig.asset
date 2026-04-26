@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6097b269b92ada41ae9b42aaf813dce, type: 3}
+  m_Name: ToastPopupConfig
+  m_EditorClassIdentifier: PopupSystem.Demo::PopupSystem.Demo.DemoPopupConfig
+  _id: toast
+  _priority: 0
+  _interrupt: 0
+  _layer: 0
+  _tapOutsideToClose: 0
+  _cancellable: 0
+  _maxPooled: 2
+  _openTransition: {fileID: 11400000, guid: e37d76920f064994a9b60a0895a8c2c5, type: 2}
+  _closeTransition: {fileID: 11400000, guid: e37d76920f064994a9b60a0895a8c2c5, type: 2}
+  _source:
+    _localKey: toast
+    _remoteKey: 
+    _providerTag: 
