@@ -198,7 +198,10 @@ namespace PopupSystem.Demo
                     case 0: _manager.ShowAsync(_toastConfig, new ToastPayload($"Toast #{i}", 1.5f)).Forget(); break;
                     case 1: _manager.ShowAsync(_modalAlertConfig, new AlertPayload($"Modal #{i}", "Stress entry.")).Forget(); break;
                     case 2: _manager.ShowAsync(_systemAlertConfig, new AlertPayload($"System #{i}", "High priority interrupter.")).Forget(); break;
-                    case 3: _manager.ShowAsync(_remoteContentSuccessConfig, new RemoteContentPayload("title.welcome", "body.welcome", 200)).Forget(); break;
+                    case 3:
+                        var (titleKey, bodyKey) = _backend.RandomPair();
+                        _manager.ShowAsync(_remoteContentSuccessConfig, new RemoteContentPayload(titleKey, bodyKey, 200)).Forget();
+                        break;
                 }
                 await UniTask.Delay(40, DelayType.Realtime);
             }
