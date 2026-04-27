@@ -9,8 +9,6 @@ namespace PopupSystem
 {
     public sealed class PopupManager : IPopupService, IDisposable
     {
-        private const float BackdropFadeDuration = 0.18f;
-
         private readonly IPopupAssetProvider _assetProvider;
         private readonly PopupCanvasRoot _canvasRoot;
         private readonly PopupQueue _queue = new PopupQueue();
@@ -244,7 +242,7 @@ namespace PopupSystem
                 try
                 {
                     if (backdrop != null && !backdrop.gameObject.activeSelf)
-                        tasks.Add(backdrop.FadeInAsync(BackdropFadeDuration, token));
+                        tasks.Add(backdrop.FadeInAsync(token));
                     if (openTransition != null)
                         tasks.Add(openTransition.PlayAsync(view.Root, view.CanvasGroup, TransitionDirection.In, token));
                     else
@@ -372,7 +370,7 @@ namespace PopupSystem
 
         private static async UniTask SafeFadeOutAsync(BackdropView backdrop, CancellationToken ct)
         {
-            try { await backdrop.FadeOutAsync(BackdropFadeDuration, ct); }
+            try { await backdrop.FadeOutAsync(ct); }
             catch (OperationCanceledException) { /* swallow on close */ }
         }
 

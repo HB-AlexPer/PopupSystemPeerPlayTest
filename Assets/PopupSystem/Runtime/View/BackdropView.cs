@@ -49,6 +49,16 @@ namespace PopupSystem
             _canvasGroup.blocksRaycasts = true;
             _canvasGroup.interactable = true;
         }
+        
+        public async UniTask FadeInAsync(CancellationToken ct)
+        {
+            await FadeInAsync(_defaultFadeDuration, ct);
+        }
+        
+        public async UniTask FadeOutAsync(CancellationToken ct)
+        {
+            await FadeOutAsync(_defaultFadeDuration, ct);
+        }
 
         public async UniTask FadeInAsync(float duration, CancellationToken ct)
         {
